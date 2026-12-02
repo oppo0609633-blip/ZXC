@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCRIPT HUB TH | แจกสคริปต์ Roblox อัปเดตล่าสุด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090612;
+      --bg-card: #130d24;
+      --bg-code: #07040e;
+      --accent-purple: #9d4edd;
+      --accent-neon: #c77dff;
+      --accent-cyan: #00f5d4;
+      --accent-green: #00e676;
+      --accent-amber: #ffbe0b;
+      --text-main: #f3e8ff;
+      --text-muted: #a799b7;
+      --border-glow: rgba(157, 78, 221, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 245, 212, 0.08) 0%, transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: rgba(19, 13, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #e0aaff, #00f5d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-live {
+      font-size: 0.72rem;
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 230, 118, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      -webkit-text-fill-color: var(--accent-green);
+    }
+
+    .btn-guide {
+      background: rgba(157, 78, 221, 0.2);
+      color: var(--text-main);
+      border: 1px solid var(--accent-purple);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-guide:hover {
+      background: var(--accent-purple);
+      box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 28px auto 20px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .hero p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 20px; }
+
+    .search-box {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.2);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-purple);
+      color: #fff;
+      border-color: var(--accent-neon);
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(157, 78, 221, 0.18);
+      border-color: var(--accent-neon);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title { font-size: 1.2rem; font-weight: 600; color: #fff; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .tag-device { background: rgba(0, 245, 212, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 245, 212, 0.3); }
+    .tag-nokey { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); border: 1px solid rgba(0, 230, 118, 0.3); }
+    .tag-key { background: rgba(255, 190, 11, 0.12); color: var(--accent-amber); border: 1px solid rgba(255, 190, 11, 0.3); }
+    .tag-th { background: rgba(199, 125, 255, 0.15); color: var(--accent-neon); border: 1px solid rgba(199, 125, 255, 0.35); }
+
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+    .script-item { display: flex; flex-direction: column; gap: 6px; }
+
+    .provider-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent-neon);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-box {
+      background: var(--bg-code);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .code-box:hover { border-color: var(--accent-cyan); }
+
+    .code-text {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: #e2d9f3;
+      word-break: break-all;
+      line-height: 1.45;
+      padding-right: 75px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(157, 78, 221, 0.25);
+      color: #fff;
+      border: 1px solid var(--accent-purple);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover { background: var(--accent-purple); }
+    .copy-btn.copied {
+      background: var(--accent-green);
+      color: #051b0e;
+      border-color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .ext-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .ext-link:hover { background: rgba(0, 245, 212, 0.2); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0d2b1d;
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 999;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-neon);
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    .modal h2 { margin-bottom: 12px; color: var(--accent-cyan); }
+    .modal ol { padding-left: 20px; color: var(--text-main); line-height: 1.7; font-size: 0.95rem; margin-bottom: 18px; }
+    .modal-close {
+      width: 100%;
+      padding: 10px;
+      background: var(--accent-purple);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.5rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        ⚡ SCRIPT HUB TH <span class="badge-live">● อัปเดตล่าสุด</span>
+      </div>
+      <button class="btn-guide" onclick="toggleModal(true)">📖 วิธีใช้งานสคริปต์</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>ศูนย์รวมสคริปต์ Roblox มือถือ & PC</h1>
+    <p>แตะที่กล่องโค้ดหรือกดปุ่ม Copy เพื่อคัดลอกสคริปต์ไปวางในตัวรันได้ทันที</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อแมพ หรือชื่อค่ายสคริปต์..." oninput="filterScripts()">
+    </div>
+    <div class="filters" id="filterContainer">
+      <button class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">ทั้งหมด (All)</button>
+      <button class="filter-btn" data-cat="universal" onclick="setCategory('universal', this)">ใช้ได้ทุกแมพ</button>
+      <button class="filter-btn" data-cat="icefishing" onclick="setCategory('icefishing', this)">Ice Fishing</button>
+      <button class="filter-btn" data-cat="amulet" onclick="setCategory('amulet', this)">ถนนพระเครื่อง</button>
+      <button class="filter-btn" data-cat="kinglegacy" onclick="setCategory('kinglegacy', this)">King Legacy</button>
+      <button class="filter-btn" data-cat="mahanakhon" onclick="setCategory('mahanakhon', this)">Mahanakhon Racing</button>
+      <button class="filter-btn" data-cat="bloxfruits" onclick="setCategory('bloxfruits', this)">Blox Fruits</button>
+    </div>
+  </section>
+
+  <main class="grid" id="scriptGrid"></main>
+
+  <div class="toast" id="toast">✅ คัดลอกสคริปต์เรียบร้อยแล้ว!</div>
+
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal">
+      <h2>📱💻 วิธีใช้งานสคริปต์</h2>
+      <ol>
+        <li>เลือกแมพที่ต้องการเล่นจากรายการหน้าเว็บ</li>
+        <li><strong>สำหรับมือถือ (Android / iOS):</strong> แตะหนึ่งครั้งที่กล่องข้อความโค้ด ระบบจะคัดลอกให้อัตโนมัติ</li>
+        <li><strong>สำหรับคอมพิวเตอร์ (PC):</strong> คลิกปุ่ม <strong>Copy</strong> มุมขวาบนของกล่องโค้ด</li>
+        <li>เปิดแอปตัวรัน (Executor) ในเกม วางโค้ดที่คัดลอก แล้วกด Execute ได้เลย</li>
+        <li>หากสคริปต์ไหนระบุว่า <strong>"มีคีย์"</strong> ให้กดปุ่มรับคีย์ที่แนบไว้ใต้การ์ดนั้น</li>
+      </ol>
+      <button class="modal-close" onclick="toggleModal(false)">เข้าใจแล้ว</button>
+    </div>
+  </div>
+
+  <script>
+    const scriptsData = [
+      {
+        id: 1,
+        category: "universal",
+        title: "สคริปต์ใช้ได้ทุกแมพ (Universal)",
+        desc: "✨ อัปเดตใหม่ล่าสุด! ใช้งานลื่นไหล ฟังก์ชันครบครัน รองรับทั้งมือถือและคอมพิวเตอร์",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" },
+          { text: "อัปเดตล่าสุด", type: "nokey" }
+        ],
+        codes: [
+          {
+            label: "สคริปต์หลัก (แตะหรือกด Copy เพื่อคัดลอก)",
+            code: 'loadstring(game:HttpGet("https://all.pisithub.shop/s/42ea933fa724?k=ca9ec4f387fa42309f2b"))()'
+          }
+        ],
+        links: []
+      },
+      {
+        id: 2,
+        category: "icefishing",
+        title: "Ice Fishing Simulator (ตกปลาบนน้ำแข็ง)",
+        desc: "สคริปต์สำหรับแมพจำลองการตกปลาบนน้ำแข็ง ใช้งานง่าย รองรับครบทุกแพลตฟอร์ม",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" }
+        ],
+        codes: [
+          {
+            label: "สคริปต์หลัก (มือถือ / PC)",
+            code: 'loadstring(game:HttpGet("https://all.pisithub.shop/s/4c5373a4e686?k=fe1c07d9bf3c466a99b5"))()'
+          }
+        ],
+        links: []
+      },
+      {
+        id: 3,
+        category: "amulet",
+        title: "💎 MOY HUB | ถนนพระเครื่อง",
+        desc: "📢 อัปเดตใหม่ รองรับแมพ ถนนพระเครื่อง, เซียนพระเครื่องไทย, เด็กใต้, ศึกตอบคำถามโรงเรียนไทย และวิวัฒนาการผลไม้พลัง +1",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" },
+          { text: "🔑 มีคีย์", type: "key" }
+        ],
+        codes: [
+          {
+            label: "MOY HUB Loader",
+            code: 'loadstring(game:HttpGet("https://api.oybofficial.com/api/v1/hub/all.lua"))()'
+          }
+        ],
+        links: [
+          { text: "🌐 เว็บไซต์หลัก / รับคีย์", url: "https://oppo0609633-blip.github.io/nameofsite/" }
+        ]
+      },
+      {
+        id: 4,
+        category: "kinglegacy",
+        title: "สคริปต์ KING LEGACY (รวม 3 ค่าย)",
+        desc: "รวมสคริปต์ยอดนิยมสำหรับแมพ King Legacy เลือกใช้งานได้ตามค่ายที่ต้องการ รองรับมือถือและคอม",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" },
+          { text: "รวม 3 ค่ายดัง", type: "th" }
+        ],
+        codes: [
+          {
+            label: "🔥 ค่าย NEW",
+            code: 'loadstring(game:HttpGet("https://pastebin.com/raw/S7DgayuT"))()'
+          },
+          {
+            label: "⚡ ค่าย Vaderhug",
+            code: 'loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/05f95b3e21cc3a234a748b977d23dad2.lua"))()'
+          },
+          {
+            label: "💠 ค่าย OXYGEN",
+            code: 'loadstring(game:HttpGet("https://oxygenscript.win/v1/l/1546537789573693480/-P69LrNYlpI4W8GIeb5U.lua"))()'
+          }
+        ],
+        links: []
+      },
+      {
+        id: 5,
+        category: "mahanakhon",
+        title: "สคริปต์ MAHANAKHON RACING",
+        desc: "สคริปต์ค่าย RVX สำหรับแมพแข่งรถมหานคร ใช้งานได้ทั้งมือถือและคอมพิวเตอร์",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" },
+          { text: "🔑 มีคีย์ (หาง่าย)", type: "key" }
+        ],
+        codes: [
+          {
+            label: "ค่าย RVX Hub",
+            code: 'loadstring(game:HttpGet("https://www.rvxhub.site/raw/cca31b760609d8fc/main.lua"))()'
+          }
+        ],
+        links: [
+          { text: "🔑 หาคีย์ง่ายๆ จากเว็บนี้", url: "https://www.rvxhub.site/key" }
+        ]
+      },
+      {
+        id: 6,
+        category: "bloxfruits",
+        title: "สคริปต์ Blox Fruits (เมนูภาษาไทย)",
+        desc: "Quantum Onyx Hub รองรับการปรับเมนูเป็นภาษาไทย ใช้งานง่าย ครบทุกฟังก์ชันฟาร์ม",
+        tags: [
+          { text: "📱 มือถือ / 💻 PC", type: "device" },
+          { text: "🇹🇭 ปรับภาษาไทยได้", type: "th" }
+        ],
+        codes: [
+          {
+            label: "Quantum Onyx Script",
+            code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()'
+          }
+        ],
+        links: []
+      }
+    ];
+
+    let currentCategory = "all";
+
+    function renderScripts(list) {
+      const grid = document.getElementById("scriptGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">ไม่พบสคริปต์ที่ค้นหา</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">${item.title}</h2>
+          </div>
+          <div class="tags">
+            ${item.tags.map(t => `<span class="tag tag-${t.type}">${t.text}</span>`).join("")}
+          </div>
+          <p class="card-desc">${item.desc}</p>
+          ${item.codes.map((c, idx) => `
+            <div class="script-item">
+              <div class="provider-label"><span>${c.label}</span></div>
+              <div class="code-box" onclick="copyCode(this, '${encodeURIComponent(c.code)}')">
+                <div class="code-text">${escapeHtml(c.code)}</div>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+          `).join("")}
+          ${item.links.length > 0 ? `
+            <div class="ext-links">
+              ${item.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.text} ↗</a>`).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterScripts();
+    }
+
+    function filterScripts() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = scriptsData.filter(item => {
+        const matchCat = currentCategory === "all" || item.category === currentCategory;
+        const matchText = item.title.toLowerCase().includes(q) || 
+                          item.desc.toLowerCase().includes(q) || 
+                          item.codes.some(c => c.label.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+      renderScripts(filtered);
+    }
+
+    function copyCode(boxEl, encodedCode) {
+      const text = decodeURIComponent(encodedCode);
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = boxEl.querySelector(".copy-btn");
+        btn.textContent = "Copied! ✓";
+        btn.classList.add("copied");
+        showToast();
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    }
+
+    let toastTimer;
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function toggleModal(open) {
+      document.getElementById("guideModal").classList.toggle("open", open);
+    }
+
+    renderScripts(scriptsData);
+  </script>
+</body>
+</html>
